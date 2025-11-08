@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IMPORT SOLUTIONS LTDA — Atacado de Eletrodomésticos e Eletrônicos com Compliance</title>
+  <meta name="description" content="IMPORT SOLUTIONS LTDA — importação, distribuição e suporte técnico de eletrodomésticos e eletrônicos no atacado. Planejamento de demanda, certificações INMETRO/ANATEL e logística nacional." />
+  <meta name="color-scheme" content="light dark" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!--
+    Projeto: IMPORT SOLUTIONS LTDA
+    Setor: Household Appliances and Electrical and Electronic Goods Merchant Wholesalers
+    Endereço: Avenida Das Americas, 7700, Rio de Janeiro
+    E-mail: kamel@importsolutions.pro
+    Observações:
+      - Compatível com diretrizes Apple Developer: sem coleta de telefone na UI.
+      - Acessibilidade: rótulos, aria-*, contraste, navegação por teclado.
+      - Single file: HTML+CSS+JS; rolagem suave; modais acessíveis.
+  -->
+  <style>
+    :root{
+      /* Paleta inspirada no layout: claro, com painéis "vidro" e sombras suaves */
+      --bg:#f3f5f7;                 /* fundo geral */
+      --panel:#ffffff;              /* cartões/painéis */
+      --ink:#111418;                /* texto principal */
+      --muted:#6d7782;              /* texto secundário */
+      --primary:#1f6feb;            /* acento principal (botões/links) */
+      --accent:#0ea5a7;             /* acento 2 (chips) */
+      --ring:0 0 0 3px rgba(31,111,235,.25);
+      --shadow:0 18px 60px rgba(16,24,40,.12);
+      --radius:26px;
+    }
+
+    /* Reset e tipografia base */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+      color:var(--ink);
+      background:
+        linear-gradient(180deg, rgba(240,244,248,1) 0%, rgba(237,242,247,1) 60%, rgba(235,240,245,1) 100%),
+        var(--bg);
+      line-height:1.7;
+      text-rendering:optimizeLegibility;
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .container{max-width:1200px;margin:0 auto;padding:0 22px}
+
+    /* Header fixo com blur leve */
+    header{
+      position:fixed; inset:0 0 auto 0; height:78px; z-index:50;
+      background:rgba(255,255,255,.66);
+      backdrop-filter:saturate(120%) blur(8px);
+      border-bottom:1px solid rgba(16,24,40,.06);
+      display:flex; align-items:center;
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:900; letter-spacing:.06em; font-size:16px}
+    nav ul{display:flex; gap:26px; list-style:none; margin:0; padding:0}
+    nav a{
+      font-size:15px; color:#1f2937; opacity:.9; padding:10px 12px; border-radius:12px;
+      transition:background-color .2s ease, opacity .2s ease, transform .2s ease;
+    }
+    nav a:hover{opacity:1; background:rgba(31,111,235,.08)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 18px; border-radius:999px; font-weight:700; letter-spacing:.02em;
+      border:1px solid rgba(16,24,40,.12); color:#fff; background:var(--primary);
+      transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+      will-change:transform;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 12px 30px rgba(31,111,235,.35)}
+    .btn-ghost{background:#fff; color:#1f2937}
+
+    /* HERO — layout com duas colunas, painéis arredondados e imagem grande */
+    .hero{
+      margin-top:78px;  /* compensar header fixo */
+      min-height:92vh; display:grid; place-items:center; position:relative; color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 50% 0%, rgba(255,255,255,.6), rgba(255,255,255,0)),
+        url('https://images.unsplash.com/photo-1581090700227-1e37b190418e?q=80&w=2400&auto=format&fit=crop');
+      /* depósito de eletrônicos */
+      background-size:cover; background-position:center;
+    }
+    .hero::after{
+      content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,.85));
+      pointer-events:none;
+    }
+    .hero-inner{position:relative; z-index:1; width:100%; padding:54px 0}
+    .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:26px; align-items:stretch}
+    @media (max-width:980px){ .hero-grid{grid-template-columns:1fr} }
+    .panel{
+      background:var(--panel); border-radius:var(--radius); box-shadow:var(--shadow);
+      border:1px solid rgba(16,24,40,.06); padding:28px;
+    }
+    .panel h1{
+      margin:0 0 14px; font-size:clamp(28px,5.4vw,44px); line-height:1.15; letter-spacing:.01em;
+    }
+    .lead{color:#364152}
+    .metrics{
+      margin-top:16px; display:grid; gap:12px; grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+    .metric{
+      background:#f6f8fa; border:1px solid rgba(16,24,40,.06); border-radius:18px; padding:12px; text-align:center;
+    }
+    .metric b{display:block; font-size:20px}
+    .hero-media{
+      background:linear-gradient(180deg,#ffffff,#f6f8fb); border-radius:var(--radius); box-shadow:var(--shadow);
+      overflow:hidden; border:1px solid rgba(16,24,40,.06); display:flex; flex-direction:column; justify-content:space-between;
+    }
+    .hero-media .img{
+      height:340px; background:url('https://images.unsplash.com/photo-1580894732444-8ecded7900cd?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    }
+    .hero-media .row{padding:18px; display:flex; gap:12px; align-items:center; justify-content:space-between}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px; background:#eef2ff; color:#1f2937; font-weight:700; font-size:12px;
+      border:1px solid rgba(31,111,235,.25)
+    }
+
+    /* Seções */
+    .section{padding:86px 0}
+    .section-title{
+      font-size:30px; letter-spacing:.04em; text-transform:uppercase; color:#1f2937; margin:0 0 12px;
+    }
+    .section-sub{color:var(--muted); max-width:920px}
+
+    /* Grid de cartões */
+    .grid{display:grid; gap:22px}
+    .three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:980px){ .three{grid-template-columns:1fr 1fr} .two{grid-template-columns:1fr} }
+    .card{
+      background:var(--panel); border-radius:22px; box-shadow:var(--shadow); border:1px solid rgba(16,24,40,.06); overflow:hidden;
+      display:flex; flex-direction:column;
+    }
+    .card-img{height:200px; overflow:hidden}
+    .card-img img{width:100%; height:100%; object-fit:cover}
+    .card-body{padding:20px}
+    .card h3{margin:0 0 8px}
+    .card p{margin:0 0 12px; color:#475467}
+    .chip{display:inline-block; padding:6px 10px; border-radius:999px; background:#ecfeff; color:#0b7b7e; border:1px solid #99e0e3; font-size:12px}
+
+    /* Feature detalhada (para variedade) */
+    .feature{display:grid; gap:22px; grid-template-columns:1.2fr .8fr; align-items:stretch}
+    @media (max-width:980px){ .feature{grid-template-columns:1fr} }
+    .feature .media{border-radius:22px; overflow:hidden; border:1px solid rgba(16,24,40,.06); box-shadow:var(--shadow)}
+    .feature .media img{width:100%; height:100%; object-fit:cover}
+    .feature .copy{background:var(--panel); border-radius:22px; padding:22px; border:1px solid rgba(16,24,40,.06); box-shadow:var(--shadow)}
+
+    /* Linha do tempo (processo) */
+    .timeline{position:relative; margin-top:14px}
+    .timeline::before{
+      content:""; position:absolute; left:18px; top:0; bottom:0; width:2px; background:#e5e7eb;
+    }
+    .step{position:relative; padding-left:54px; margin:22px 0}
+    .step::before{
+      content:""; position:absolute; left:10px; top:.35em; width:16px; height:16px; border-radius:50%;
+      background:var(--primary); outline:3px solid rgba(31,111,235,.25);
+    }
+    .hint{font-size:12px; color:#6b7280}
+
+    /* Banco de frases */
+    .copybank{display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:820px){ .copybank{grid-template-columns:1fr} }
+    .copybank p{margin:0; padding:14px 16px; border-radius:16px; background:#ffffff; border:1px solid #e5e7eb; color:#1f2937}
+
+    /* Footer */
+    footer{padding:68px 0 36px; background:
+      linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(230,235,240,1) 100%)
+    }
+    .legal{color:#6b7280; font-size:13px}
+
+    /* Modais (contato e sucesso) */
+    .modal{
+      position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:60;
+      background:rgba(15,18,21,.45);
+    }
+    .modal[aria-hidden="false"]{display:flex}
+    .dialog{
+      width:min(740px, 92vw); background:#ffffff; color:#111418; border-radius:22px; border:1px solid rgba(16,24,40,.06);
+      box-shadow:0 20px 60px rgba(0,0,0,.25); max-height:88vh; overflow:auto;
+    }
+    .dialog header{
+      position:sticky; top:0; background:#ffffff; border-bottom:1px solid #eef2f6; border-radius:22px 22px 0 0;
+      display:flex; align-items:center; justify-content:space-between; padding:14px 18px;
+    }
+    .close{border:none; background:#f1f5f9; padding:8px 10px; border-radius:12px; cursor:pointer}
+    .dialog .content{padding:18px 18px 22px}
+
+    form{display:grid; gap:14px}
+    label{font-weight:700}
+    input[type="text"], input[type="email"], textarea, select{
+      width:100%; padding:12px 14px; border-radius:12px; border:1px solid #e5e7eb; background:#fff; color:#111418;
+      transition:box-shadow .2s ease, border-color .2s ease;
+    }
+    input::placeholder, textarea::placeholder{color:#9aa4b2}
+    input:focus, textarea:focus, select:focus{outline:none; border-color:#bcd1fb; box-shadow:var(--ring)}
+    textarea{min-height:150px; resize:vertical}
+    .actions{display:flex; gap:10px; justify-content:flex-end; margin-top:8px}
+
+    .ghost{background:#ffffff; border:1px solid #e5e7eb; color:#111418; padding:11px 16px; border-radius:12px}
+    .primary{background:var(--primary); color:#fff; border:1px solid var(--primary); padding:12px 18px; border-radius:14px}
+
+    /* Acessibilidade: preferência de movimento */
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none!important; transition:none!important}
+      html{scroll-behavior:auto}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header role="banner" aria-label="Navegação principal">
+    <div class="container nav">
+      <div class="brand">IMPORT SOLUTIONS</div>
+      <nav aria-label="Primária">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Quem somos</a></li>
+          <li><a href="#servicos">O que fazemos</a></li>
+          <li><a href="#diferenciais">Por que nós</a></li>
+          <li><a href="#processo">Como funcionamos</a></li>
+          <li><a href="#contato" id="open-contact" class="btn" role="button" aria-haspopup="dialog">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero" role="region" aria-label="Capa">
+    <div class="container hero-inner">
+      <div class="hero-grid">
+        <div class="panel">
+          <h1>Atacado inteligente de eletros e eletrônicos para o varejo brasileiro</h1>
+          <p class="lead">
+            A <strong>IMPORT SOLUTIONS LTDA</strong> conecta marcas globais a redes varejistas e marketplaces no Brasil.
+            Operamos com planejamento de demanda, certificações <strong>INMETRO/ANATEL</strong>, contratos de garantia e
+            logística nacional com <em>fulfillment</em> regional. O resultado é estoque certo, giro saudável e pós-venda consistente.
+          </p>
+          <div class="metrics" aria-label="Indicadores principais">
+            <div class="metric"><b>+600</b> SKUs ativos em linha</div>
+            <div class="metric"><b>97,8%</b> OTIF em 2024</div>
+            <div class="metric"><b>72h</b> média de reposição Sudeste</div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px">
+            <a href="#servicos" class="btn btn-ghost">Explorar serviços</a>
+            <a href="#contato" id="open-contact-hero" class="btn" aria-haspopup="dialog">Quero comprar</a>
+          </div>
+        </div>
+        <aside class="hero-media" aria-label="Resumo visual">
+          <div class="img" role="img" aria-label="Linha de caixas de eletrodomésticos em armazém"></div>
+          <div class="row">
+            <span class="pill">Compliance &amp; Forecast</span>
+            <span class="pill">SLA de garantia</span>
+            <a href="#sobre" class="btn btn-ghost">Entenda nosso modelo</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="section" role="region" aria-labelledby="t-sobre">
+    <div class="container">
+      <h2 id="t-sobre" class="section-title">Quem somos por trás dos números</h2>
+      <p class="section-sub">
+        Sediados na <strong>Avenida Das Americas, 7700, Rio de Janeiro</strong>, atuamos como <em>merchant wholesalers</em> de
+        eletrodomésticos e eletrônicos, integrando importação, estocagem, distribuição e pós-venda com parceiros homologados.
+        Nascemos dentro de uma operação de <em>e-commerce</em> e aprendemos na prática a reduzir rupturas usando previsões por
+        categoria e janela sazonal. Nossos times dominam reservas cambiais, fechamento de câmbio, tributos federais e estaduais,
+        regimes aduaneiros e <em>drawback</em>. Trabalhamos com EDI/ASN para redes, integração ERP e relatórios de desempenho
+        por SKU, loja e região. Nosso compromisso é entregar produto certo, nota fiscal correta e suporte que fideliza o consumidor.
+      </p>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos" class="section" role="region" aria-labelledby="t-servicos">
+    <div class="container">
+      <h2 id="t-servicos" class="section-title">O que fazemos — de ponta a ponta</h2>
+      <p class="section-sub">Três frentes complementares estruturam nosso portfólio no atacado.</p>
+
+      <div class="grid three">
+        <!-- Serviço 1 -->
+        <article class="card" aria-labelledby="s1">
+          <div class="card-img">
+            <img src="main1.jpg" alt="Produtos eletrônicos em linha de inspeção">
+          </div>
+          <div class="card-body">
+            <span class="chip">Supply & Compliance</span>
+            <h3 id="s1">Importação com certificações</h3>
+            <p>
+              Gestão de fornecedores asiáticos e europeus, auditorias de fábrica e amostragem AQL. Homologamos laudos,
+              etiquetações e manuais conforme INMETRO e ANATEL, com dossiês prontos para fiscalização.
+            </p>
+            <p>
+              Planejamento de desembaraço, regimes especiais e fechamento de câmbio. Garantimos classificação fiscal correta
+              (NCM), MOPP e seguros aderentes ao risco.
+            </p>
+            <p>
+              Toda a rastreabilidade é mantida por lote e número de série, possibilitando recall ágil quando necessário.
+            </p>
+          </div>
+        </article>
+
+        <!-- Serviço 2 -->
+        <article class="card" aria-labelledby="s2">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e?q=80&w=1600&auto=format&fit=crop" alt="Armazém com corredores altos e paletes">
+          </div>
+          <div class="card-body">
+            <span class="chip">Distribuição</span>
+            <h3 id="s2">Logística e reposição</h3>
+            <p>
+              <em>Fulfillment</em> regional com SLAs por UF; integração EDI, ASN e etiqueta SSCC. Cross-docking para
+              redes, B2B e marketplaces com <em>seller fulfilled</em> ou FBA.
+            </p>
+            <p>
+              Previsão de demanda por coorte de vendas e sazonalidade; prioridades definidas por cobertura e margem
+              contribuída.
+            </p>
+            <p>
+              Indicadores OTIF, ruptura e <em>aged stock</em> alimentam planos de ação semanais com o cliente.
+            </p>
+          </div>
+        </article>
+
+        <!-- Serviço 3 -->
+        <article class="card" aria-labelledby="s3">
+          <div class="card-img">
+            <img src="main3.jpg" alt="Equipe técnica consertando eletrodoméstico">
+          </div>
+          <div class="card-body">
+            <span class="chip">Pós-venda</span>
+            <h3 id="s3">Garantia e experiência</h3>
+            <p>
+              Rede credenciada nacional, treinamento de oficinas e disponibilidade de peças. Processos de DOA,
+              <em>swap</em> e conserto in-house quando aplicável.
+            </p>
+            <p>
+              Gestão de NPS e atendimento omnicanal com metas de TMA/FSR. Em campanhas, disponibilizamos kits de
+              instalação e vídeos de uso.
+            </p>
+            <p>
+              Logística reversa e destinação ambiental conforme legislação vigente, com certificados para auditoria.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section id="diferenciais" class="section" role="region" aria-labelledby="t-dif">
+    <div class="container">
+      <h2 id="t-dif" class="section-title">Por que escolher a Import Solutions</h2>
+      <p class="section-sub">Três compromissos que sustentam nossa relação com redes e marketplaces.</p>
+
+      <div class="grid three">
+        <article class="card">
+          <div class="card-body">
+            <h3>Transparência de custos</h3>
+            <p>Planilhas de composição de preço (EXW a DDP), impostos e margens acordadas por categoria. Sem surpresas na virada de câmbio.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>Qualidade auditável</h3>
+            <p>Laudos, checklists de inspeção e número de série por lote. Materiais de embalagem e manuais seguem padrões de sustentabilidade e segurança.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>Disponibilidade real</h3>
+            <p>Reposição dirigida por previsão e cobertura; acordos de estoque consignado quando necessário para evitar ruptura em lançamentos.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE: serviço detalhado (variação de bloco) -->
+  <section id="feature" class="section" role="region" aria-labelledby="t-feature">
+    <div class="container feature">
+      <div class="media" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1600&auto=format&fit=crop" alt="Esteira com caixas e coletores de dados">
+      </div>
+      <div class="copy">
+        <h2 id="t-feature" class="section-title" style="margin-bottom:8px">Planejamento de demanda que reduz ruptura</h2>
+        <p class="section-sub" style="margin:0 0 10px">
+          Nosso algoritmo simples de previsão combina coortes de venda, janelas sazonais e eventos promocionais por canal.
+        </p>
+        <p><strong>Entrada:</strong> histórico por SKU, lead time em dias, capacidade de fornecedor e metas de cobertura.</p>
+        <p><strong>Saída:</strong> sugestões de compra semanais, parâmetros de ponto de pedido e risco de ruptura por UF.</p>
+        <p class="hint">Relatórios são entregues em planilhas compatíveis com ERP/EDI e exportáveis para BI.</p>
+        <div style="display:flex;gap:10px">
+          <a href="#contato" id="open-contact-2" class="btn" aria-haspopup="dialog">Quero rodar um piloto</a>
+          <a href="#processo" class="btn btn-ghost">Ver nosso processo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="processo" class="section" role="region" aria-labelledby="t-proc">
+    <div class="container">
+      <h2 id="t-proc" class="section-title">Como funcionamos — 3 etapas</h2>
+      <p class="section-sub">Fluxo enxuto e previsível do primeiro contato ao pós-venda.</p>
+
+      <div class="timeline" aria-label="Linha do tempo do processo">
+        <div class="step">
+          <h3>1) Imersão e proposta</h3>
+          <p class="hint">Levantamos mix, canais e SLAs. Rodamos previsão inicial e apresentamos proposta com prazos e preços.</p>
+        </div>
+        <div class="step">
+          <h3>2) Operação e distribuição</h3>
+          <p class="hint">Importação, inspeções, certificações e entrada em estoque. Integração EDI/ERP e OTIF monitorado por janela.</p>
+        </div>
+        <div class="step">
+          <h3>3) Garantia e melhoria contínua</h3>
+          <p class="hint">Rede credenciada ativa, relatórios de NPS e ações sobre defeitos de lote. Reposição orientada por cobertura alvo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRASES PARA FORMULÁRIOS -->
+  <section id="frases" class="section" role="region" aria-labelledby="t-frases">
+    <div class="container">
+      <h2 id="t-frases" class="section-title">Frases úteis para iniciar a conversa</h2>
+      <p class="section-sub">Use como base ao preencher o formulário ou ao contatar nossa equipe.</p>
+
+      <div class="copybank">
+        <p><strong>Assunto:</strong> Cotação de linha branca — abastecimento Q3</p>
+        <p><strong>Assunto:</strong> Parceria para exclusividade de lançamento — smart speaker</p>
+        <p><strong>Mensagem:</strong> Precisamos de previsão e lead time para repor cafeteiras automáticas no Sudeste.</p>
+        <p><strong>Mensagem:</strong> Anexo planilha com histórico por SKU; poderiam devolver parâmetros de cobertura sugeridos?</p>
+        <p><strong>Mensagem:</strong> Solicito dossiês INMETRO/ANATEL e manual em português do modelo XZ-500.</p>
+        <p><strong>Mensagem:</strong> Há possibilidade de estoque consignado para a campanha de Dia das Mães?</p>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">
+        <a id="open-contact-3" class="btn" href="#contato" aria-haspopup="dialog">Abrir formulário</a>
+        <a href="#inicio" class="btn btn-ghost">Voltar ao topo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATOS / RODAPÉ -->
+  <footer id="contato" role="contentinfo" aria-labelledby="t-contato">
+    <div class="container">
+      <div class="panel">
+        <h2 id="t-contato" class="section-title" style="margin:0 0 8px">Vamos abastecer seu canal com confiabilidade?</h2>
+        <p class="section-sub" style="margin:0 0 14px">Conte sobre seu mix, metas e prazo. Respondemos por e-mail com próximos passos.</p>
+        <p class="legal">
+          Endereço: Avenida Das Americas, 7700, Rio de Janeiro<br/>
+          E-mail: <a href="mailto:kamel@importsolutions.pro" rel="nofollow">kamel@importsolutions.pro</a>
+        </p>
+        <div style="display:flex;gap:10px">
+          <a id="open-contact-4" class="btn" href="#contato" aria-haspopup="dialog">Escrever mensagem</a>
+          <a href="#frases" class="btn btn-ghost">Ver frases prontas</a>
+        </div>
+      </div>
+      <p class="legal" style="margin-top:18px">© <span id="year"></span> IMPORT SOLUTIONS LTDA. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL: FORMULÁRIO (sem telefone) -->
+  <div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title" aria-hidden="true">
+    <div class="dialog">
+      <header>
+        <h4 id="contact-title" style="margin:0">Fale com a Import Solutions</h4>
+        <button class="close" type="button" aria-label="Fechar" data-close>Fechar</button>
+      </header>
+      <div class="content">
+        <form id="contact-form" novalidate>
+          <!-- Assunto -->
+          <div>
+            <label for="assunto">Assunto</label>
+            <input id="assunto" name="assunto" type="text" autocomplete="off" required placeholder="Ex.: Cotação Q3 / Lançamento smart speaker / Dúvida técnica" />
+            <div class="hint">Em poucas palavras, qual é o objetivo do contato?</div>
+          </div>
+          <!-- E-mail -->
+          <div>
+            <label for="email">Seu e-mail</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="voce@empresa.com.br" />
+            <div class="hint">Usaremos este e-mail apenas para responder. Não solicitamos número de telefone.</div>
+          </div>
+          <!-- Tipo de demanda -->
+          <div>
+            <label for="tipo">Tipo de demanda</label>
+            <select id="tipo" name="tipo" required>
+              <option value="">Selecione…</option>
+              <option>Cotação de compra</option>
+              <option>Cadastro de fornecedor</option>
+              <option>Dossiês de compliance</option>
+              <option>Garantia / Pós-venda</option>
+              <option>Outro assunto</option>
+            </select>
+          </div>
+          <!-- Mensagem -->
+          <div>
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" required placeholder="Conte o essencial: SKUs, volumes, prazos, UF de entrega, requisitos de serviço e referências."></textarea>
+          </div>
+          <!-- Consentimento -->
+          <div>
+            <label>
+              <input type="checkbox" id="consent" required />
+              Concordo em enviar meus dados para contato e compreendo a política de privacidade.
+            </label>
+          </div>
+          <!-- Ações -->
+          <div class="actions">
+            <button type="button" class="ghost" data-close>Cancelar</button>
+            <button type="submit" class="primary">Enviar mensagem</button>
+          </div>
+          <p class="hint">Compatível com diretrizes de revisão da Apple: sem coleta de telefone; dados mínimos e propósito claro.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SUCESSO -->
+  <div class="modal" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-title" aria-hidden="true">
+    <div class="dialog">
+      <header>
+        <h4 id="success-title" style="margin:0">Mensagem enviada</h4>
+        <button class="close" type="button" aria-label="Fechar" data-close>Fechar</button>
+      </header>
+      <div class="content">
+        <p>Obrigado por escrever para a <strong>IMPORT SOLUTIONS LTDA</strong>. Nosso time retornará por e-mail com próximos passos claros.</p>
+        <div class="actions">
+          <button class="primary" data-close>Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ano dinâmico no rodapé
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Rolagem suave com foco acessível nas âncoras
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+          // foco pós-rolagem para leitores de tela
+          setTimeout(()=>{ target.setAttribute('tabindex','-1'); target.focus({preventScroll:true}); }, 560);
+        }
+      });
+    });
+
+    // Abertura de modal de contato por múltiplos gatilhos
+    const contactModal = document.getElementById('contact-modal');
+    const successModal = document.getElementById('success-modal');
+    const openers = ['open-contact','open-contact-hero','open-contact-2','open-contact-3','open-contact-4']
+      .map(id=>document.getElementById(id))
+      .filter(Boolean);
+
+    function openModal(m){
+      m.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+      const first = m.querySelector('input, textarea, select, button');
+      if(first){ setTimeout(()=>first.focus(), 60); }
+    }
+    function closeModal(m){
+      m.setAttribute('aria-hidden','true');
+      document.body.style.overflow='';
+    }
+
+    openers.forEach(btn=>{
+      btn.addEventListener('click', ev=>{
+        ev.preventDefault();
+        openModal(contactModal);
+      });
+    });
+
+    // Fechar modais (botão, overlay, tecla Esc)
+    document.querySelectorAll('[data-close]').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        closeModal(contactModal);
+        closeModal(successModal);
+      });
+    });
+    [contactModal, successModal].forEach(m=>{
+      m.addEventListener('click', e=>{ if(e.target===m) closeModal(m); });
+      document.addEventListener('keydown', ev=>{ if(ev.key==='Escape') closeModal(m); });
+    });
+
+    // Validação e envio simulado (sem telefone)
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      let ok = true;
+      ['assunto','email','tipo','mensagem'].forEach(id=>{
+        const el = document.getElementById(id);
+        if(!el.value.trim()){
+          ok=false;
+          el.setAttribute('aria-invalid','true');
+          el.style.borderColor='#ef4444';
+        }else{
+          el.removeAttribute('aria-invalid');
+          el.style.borderColor='#e5e7eb';
+        }
+      });
+      const consent = document.getElementById('consent');
+      if(!consent.checked){ ok=false; consent.focus(); }
+
+      if(!ok) return;
+
+      // simula envio: fecha contato e abre sucesso
+      closeModal(contactModal);
+      openModal(successModal);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
